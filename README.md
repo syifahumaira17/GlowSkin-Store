@@ -61,15 +61,10 @@ Aplikasi menyediakan fitur untuk menampilkan produk skincare, melihat informasi 
 Sistem menggunakan tiga database shard:
 
 
-
 | Shard | Nama Container | Port |
-
 |---|---|---|
-
 | Shard 1 | glowskin-shard1 | 5433 |
-
 | Shard 2 | glowskin-shard2 | 5434 |
-
 | Shard 3 | glowskin-shard3 | 5435 |
 
 
@@ -265,27 +260,16 @@ Pengujian performa dilakukan menggunakan Autocannon dengan konfigurasi:
 Hasil pengujian:
 
 
-
 | Endpoint | Shard | Req/Sec | Avg Latency | P99 Latency |
-
 |---|---:|---:|---:|---:|
-
 | /customers/7 | 1 | 311.40 | 63.85 ms | 221 ms |
-
 | /customers/7 | 2 | 471.94 | 41.88 ms | 103 ms |
-
 | /customers/7 | 3 | 387.07 | 51.63 ms | 206 ms |
-
 | /customers | 1 | 532.47 | 37.02 ms | 76 ms |
-
 | /customers | 2 | 398.07 | 49.71 ms | 94 ms |
-
 | /customers | 3 | 261.94 | 75.82 ms | 188 ms |
-
 | /products | 1 | 542.87 | 36.37 ms | 87 ms |
-
 | /products | 2 | 359.80 | 55.06 ms | 135 ms |
-
 | /products | 3 | 259.07 | 76.69 ms | 148 ms |
 
 
@@ -431,21 +415,13 @@ Frontend dapat diakses melalui:
 ### 14. Endpoint API
 
 
-
 | Method | Endpoint | Keterangan |
-
 |---|---|---|
-
 | GET | /customers | Menampilkan seluruh pelanggan |
-
 | GET | /customers/:id | Menampilkan pelanggan berdasarkan ID |
-
 | GET | /products | Menampilkan seluruh produk |
-
 | GET | /products/:id | Menampilkan produk berdasarkan ID |
-
 | GET | /orders | Menampilkan seluruh pesanan |
-
 | POST | /orders | Membuat pesanan baru |
 
 
@@ -491,6 +467,7 @@ Implementasi mencakup pembagian data secara horizontal, single-shard query, scat
 
 
 Hasil pengujian menunjukkan bahwa performa sistem dipengaruhi oleh jumlah shard, jenis query, dan biaya komunikasi antar-database.
+
 
 
 
