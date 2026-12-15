@@ -1,0 +1,10 @@
+﻿Endpoint,Shards,RequestsPerSec,AvgLatencyMs,P99LatencyMs
+/customers/7,1,311.40,63.85,221
+/customers/7,2,471.94,41.88,103
+/customers/7,3,387.07,51.63,206
+/customers,1,532.47,37.02,76
+/customers,2,398.07,49.71,94
+/customers,3,261.94,75.82,188
+/products,1,542.87,36.37,87
+/products,2,359.80,55.06,135
+/products,3,259.07,76.69,148
