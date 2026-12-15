@@ -1,24 +1,24 @@
-\# GlowSkin Store
+﻿# GlowSkin Store
 
-\## Aplikasi Web dengan Database Terdistribusi
-
-
-
-\### 1. Identitas Mahasiswa
+## Aplikasi Web dengan Database Terdistribusi
 
 
 
-\- \*\*Nama:\*\* Syifa Humaira
-
-\- \*\*NIM:\*\* 2330511079
-
-\- \*\*Kelas:\*\* 7B
-
-\- \*\*Program Studi:\*\* Teknik Informatika
+### 1. Identitas Mahasiswa
 
 
 
-\### 2. Deskripsi Proyek
+- **Nama:** Syifa Humaira
+
+- **NIM:** 2330511079
+
+- **Kelas:** 7B
+
+- **Program Studi:** Teknik Informatika
+
+
+
+### 2. Deskripsi Proyek
 
 
 
@@ -34,27 +34,27 @@ Aplikasi menyediakan fitur untuk menampilkan produk skincare, melihat informasi 
 
 
 
-\### 3. Teknologi yang Digunakan
+### 3. Teknologi yang Digunakan
 
 
 
-\- \*\*Backend:\*\* Node.js
+- **Backend:** Node.js
 
-\- \*\*Frontend:\*\* HTML, CSS, JavaScript
+- **Frontend:** HTML, CSS, JavaScript
 
-\- \*\*Database:\*\* PostgreSQL 16
+- **Database:** PostgreSQL 16
 
-\- \*\*Container:\*\* Docker dan Docker Compose
+- **Container:** Docker dan Docker Compose
 
-\- \*\*Database Driver:\*\* Node.js PostgreSQL (pg)
+- **Database Driver:** Node.js PostgreSQL (pg)
 
-\- \*\*Benchmark:\*\* Autocannon
+- **Benchmark:** Autocannon
 
-\- \*\*Operating System:\*\* Windows
+- **Operating System:** Windows
 
 
 
-\### 4. Arsitektur Database Terdistribusi
+### 4. Arsitektur Database Terdistribusi
 
 
 
@@ -74,11 +74,11 @@ Sistem menggunakan tiga database shard:
 
 
 
-Setiap shard menggunakan PostgreSQL dengan nama database `glowskin\_db`.
+Setiap shard menggunakan PostgreSQL dengan nama database `glowskin_db`.
 
 
 
-\### 5. Metode Fragmentasi Data
+### 5. Metode Fragmentasi Data
 
 
 
@@ -100,11 +100,11 @@ Rumus pembagian:
 
 Pada konfigurasi tiga shard:
 
-\- ID dengan sisa pembagian 0 masuk Shard 1.
+- ID dengan sisa pembagian 0 masuk Shard 1.
 
-\- ID dengan sisa pembagian 1 masuk Shard 2.
+- ID dengan sisa pembagian 1 masuk Shard 2.
 
-\- ID dengan sisa pembagian 2 masuk Shard 3.
+- ID dengan sisa pembagian 2 masuk Shard 3.
 
 
 
@@ -112,7 +112,7 @@ Setiap shard menyimpan sebagian data pelanggan, produk, dan pesanan sesuai mekan
 
 
 
-\### 6. Struktur Database
+### 6. Struktur Database
 
 
 
@@ -120,49 +120,49 @@ Tabel yang digunakan:
 
 
 
-1\. \*\*customers\*\*: menyimpan informasi pelanggan.
+1. **customers**: menyimpan informasi pelanggan.
 
-2\. \*\*products\*\*: menyimpan informasi produk skincare, harga, kategori, dan stok.
+2. **products**: menyimpan informasi produk skincare, harga, kategori, dan stok.
 
-3\. \*\*orders\*\*: menyimpan informasi transaksi pemesanan.
+3. **orders**: menyimpan informasi transaksi pemesanan.
 
 
 
 Distribusi awal data:
 
-\- 9 data pelanggan.
+- 9 data pelanggan.
 
-\- 9 data produk.
+- 9 data produk.
 
-\- Data dibagi ke dalam 3 shard.
-
-
-
-\### 7. Fitur Aplikasi
+- Data dibagi ke dalam 3 shard.
 
 
 
-\- Menampilkan halaman utama GlowSkin Store.
-
-\- Menampilkan daftar produk skincare.
-
-\- Menampilkan harga dan stok produk.
-
-\- Menampilkan daftar pelanggan.
-
-\- Melakukan pemesanan produk.
-
-\- Menyimpan transaksi pesanan.
-
-\- Mengurangi stok produk setelah pemesanan.
-
-\- Menampilkan riwayat pesanan.
-
-\- Menghitung jumlah pesanan dan total pendapatan.
+### 7. Fitur Aplikasi
 
 
 
-\### 8. Implementasi Query Terdistribusi
+- Menampilkan halaman utama GlowSkin Store.
+
+- Menampilkan daftar produk skincare.
+
+- Menampilkan harga dan stok produk.
+
+- Menampilkan daftar pelanggan.
+
+- Melakukan pemesanan produk.
+
+- Menyimpan transaksi pesanan.
+
+- Mengurangi stok produk setelah pemesanan.
+
+- Menampilkan riwayat pesanan.
+
+- Menghitung jumlah pesanan dan total pendapatan.
+
+
+
+### 8. Implementasi Query Terdistribusi
 
 
 
@@ -170,7 +170,7 @@ Sistem menerapkan dua jenis pemrosesan query:
 
 
 
-\*\*Single-Shard Query\*\*
+**Single-Shard Query**
 
 
 
@@ -178,7 +178,7 @@ Query dilakukan hanya pada satu shard berdasarkan ID data yang diminta.
 
 
 
-\*\*Scatter-Gather Query\*\*
+**Scatter-Gather Query**
 
 
 
@@ -188,21 +188,21 @@ Query dilakukan ke beberapa shard secara bersamaan. Hasil dari setiap shard kemu
 
 Contoh penerapan:
 
-\- Menampilkan seluruh pelanggan.
+- Menampilkan seluruh pelanggan.
 
-\- Menampilkan seluruh produk.
+- Menampilkan seluruh produk.
 
-\- Menampilkan seluruh pesanan.
+- Menampilkan seluruh pesanan.
 
-\- Menghitung total pesanan dan total pendapatan dari beberapa shard.
-
-
-
-\### 9. Implementasi Transaksi Terdistribusi
+- Menghitung total pesanan dan total pendapatan dari beberapa shard.
 
 
 
-Proyek ini menerapkan pola \*\*Saga\*\* untuk menangani transaksi pemesanan yang melibatkan lebih dari satu shard.
+### 9. Implementasi Transaksi Terdistribusi
+
+
+
+Proyek ini menerapkan pola **Saga** untuk menangani transaksi pemesanan yang melibatkan lebih dari satu shard.
 
 
 
@@ -210,15 +210,15 @@ Tahapan transaksi:
 
 
 
-1\. Memvalidasi data pelanggan dan produk.
+1. Memvalidasi data pelanggan dan produk.
 
-2\. Memeriksa ketersediaan stok produk.
+2. Memeriksa ketersediaan stok produk.
 
-3\. Mengurangi stok produk.
+3. Mengurangi stok produk.
 
-4\. Menyimpan data pesanan.
+4. Menyimpan data pesanan.
 
-5\. Jika penyimpanan pesanan gagal, sistem menjalankan kompensasi dengan mengembalikan stok produk.
+5. Jika penyimpanan pesanan gagal, sistem menjalankan kompensasi dengan mengembalikan stok produk.
 
 
 
@@ -226,7 +226,7 @@ Pengujian dilakukan terhadap transaksi berhasil dan transaksi gagal untuk memast
 
 
 
-\### 10. Pengujian Node Failure
+### 10. Pengujian Node Failure
 
 
 
@@ -236,9 +236,9 @@ Pengujian dilakukan dengan menghentikan salah satu container database menggunaka
 
 Hasil pengujian:
 
-\- Ketika Shard 3 dihentikan, query scatter-gather mengalami kegagalan karena salah satu shard tidak tersedia.
+- Ketika Shard 3 dihentikan, query scatter-gather mengalami kegagalan karena salah satu shard tidak tersedia.
 
-\- Setelah Shard 3 dijalankan kembali, sistem dapat mengakses data pelanggan seperti semula.
+- Setelah Shard 3 dijalankan kembali, sistem dapat mengakses data pelanggan seperti semula.
 
 
 
@@ -246,7 +246,7 @@ Pengujian ini digunakan untuk menganalisis ketersediaan sistem dan karakteristik
 
 
 
-\### 11. Hasil Benchmark
+### 11. Hasil Benchmark
 
 
 
@@ -254,11 +254,11 @@ Pengujian performa dilakukan menggunakan Autocannon dengan konfigurasi:
 
 
 
-\- Connections: 20
+- Connections: 20
 
-\- Duration: 15 detik
+- Duration: 15 detik
 
-\- Jumlah shard: 1, 2, dan 3.
+- Jumlah shard: 1, 2, dan 3.
 
 
 
@@ -290,7 +290,7 @@ Hasil pengujian:
 
 
 
-\*\*Analisis singkat:\*\*
+**Analisis singkat:**
 
 
 
@@ -310,11 +310,11 @@ Hal ini dapat dipengaruhi oleh proses scatter-gather yang membutuhkan komunikasi
 
 
 
-\### 12. Analisis CAP dan PACELC
+### 12. Analisis CAP dan PACELC
 
 
 
-\*\*CAP Theorem\*\*
+**CAP Theorem**
 
 
 
@@ -322,7 +322,7 @@ Pada query scatter-gather, ketika salah satu shard tidak tersedia, sistem gagal 
 
 
 
-\*\*PACELC\*\*
+**PACELC**
 
 
 
@@ -330,35 +330,35 @@ Dalam kondisi normal, semakin banyak shard yang diakses, semakin besar kemungkin
 
 
 
-\### 13. Cara Menjalankan Aplikasi
+### 13. Cara Menjalankan Aplikasi
 
 
 
-\*\*Persyaratan:\*\*
+**Persyaratan:**
 
-\- Node.js
+- Node.js
 
-\- npm
+- npm
 
-\- Docker Desktop
+- Docker Desktop
 
-\- Docker Compose
+- Docker Compose
 
 
 
-\*\*Langkah 1: Masuk ke folder proyek\*\*
+**Langkah 1: Masuk ke folder proyek**
 
 
 
 ```powershell
 
-cd C:\\GlowSkin-Store
+cd C:\GlowSkin-Store
 
 ```
 
 
 
-\*\*Langkah 2: Menjalankan database\*\*
+**Langkah 2: Menjalankan database**
 
 
 
@@ -370,7 +370,7 @@ docker compose up -d
 
 
 
-\*\*Langkah 3: Menginstal dependency\*\*
+**Langkah 3: Menginstal dependency**
 
 
 
@@ -382,13 +382,13 @@ npm install
 
 
 
-\*\*Langkah 4: Menjalankan backend\*\*
+**Langkah 4: Menjalankan backend**
 
 
 
 ```powershell
 
-node backend\\server.js
+node backend\server.js
 
 ```
 
@@ -402,7 +402,7 @@ Backend berjalan pada:
 
 
 
-\*\*Langkah 5: Menjalankan frontend\*\*
+**Langkah 5: Menjalankan frontend**
 
 
 
@@ -412,7 +412,7 @@ Buka PowerShell baru, lalu jalankan:
 
 ```powershell
 
-cd C:\\GlowSkin-Store
+cd C:\GlowSkin-Store
 
 npx http-server frontend -p 5500
 
@@ -428,7 +428,7 @@ Frontend dapat diakses melalui:
 
 
 
-\### 14. Endpoint API
+### 14. Endpoint API
 
 
 
@@ -450,35 +450,35 @@ Frontend dapat diakses melalui:
 
 
 
-\### 15. Dokumentasi
+### 15. Dokumentasi
 
 
 
 Dokumentasi proyek disimpan pada folder `dokumentasi/screenshot`, yang berisi bukti:
 
-\- Tampilan aplikasi.
+- Tampilan aplikasi.
 
-\- Backend dan frontend.
+- Backend dan frontend.
 
-\- Container Docker.
+- Container Docker.
 
-\- Distribusi data pelanggan dan produk.
+- Distribusi data pelanggan dan produk.
 
-\- Transaksi Saga.
+- Transaksi Saga.
 
-\- Pengujian kegagalan transaksi.
+- Pengujian kegagalan transaksi.
 
-\- Pengujian node failure.
+- Pengujian node failure.
 
-\- Pemulihan shard.
-
-
-
-Data hasil benchmark disimpan dalam folder `benchmark` dengan nama `hasil\_benchmark.csv`.
+- Pemulihan shard.
 
 
 
-\### 16. Kesimpulan
+Data hasil benchmark disimpan dalam folder `benchmark` dengan nama `hasil_benchmark.csv`.
+
+
+
+### 16. Kesimpulan
 
 
 
@@ -491,4 +491,6 @@ Implementasi mencakup pembagian data secara horizontal, single-shard query, scat
 
 
 Hasil pengujian menunjukkan bahwa performa sistem dipengaruhi oleh jumlah shard, jenis query, dan biaya komunikasi antar-database.
+
+
 
